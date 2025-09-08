@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortune Cookie Fortune Teller</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(0deg);
+            z-index: -1;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .fortune-box {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .fortune-text {
+            font-size: 1.8rem;
+            font-weight: 500;
+            line-height: 1.5;
+            text-align: center;
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+            transition: opacity 0.5s ease;
+        }
+        
+        .cookie-btn {
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #1a2a6c;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cookie-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cookie-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .cookie-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .cookie-btn:hover::after {
+            left: 100%;
+        }
+        
+        .fortune-cookie {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .footer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="fortune-cookie">🥠</div>
+        <h1>Your Fortune For Today</h1>
+        <p class="subtitle">Open your virtual fortune cookie and discover what destiny has in store</p>
+        
+        <div class="fortune-box">
+            <p id="fortune" class="fortune-text">Click the button to reveal your fortune</p>
+        </div>
+        
+        <button id="fortuneButton" class="cookie-btn">Open Fortune Cookie</button>
+        
+        <p class="footer">Each fortune is uniquely generated just for you</p>
+    </div>
+
+    <script>
+        const fortunes = [
+            "A beautiful, smart, and loving person will be coming into your life.",
+            "A fresh start will put you on your way.",
+            "A golden egg of opportunity falls into your lap this month.",
+            "A smile is your personal welcome mat.",
+            "All your hard work will soon pay off.",
+            "Believe in yourself and others will too.",
+            "Curiosity kills boredom. Nothing can kill curiosity.",
+            "Don't just think, act!",
+            "Every flower blooms in its own sweet time.",
+            "Go take a rest; you deserve it.",
+            "Good things come to those who wait.",
+            "It is now, and in this world, that we must live.",
+            "Now is the time to try something new.",
+            "The greatest risk is not taking one.",
+            "Your creativity knows no bounds."
+        ];
+
+        const fortuneElement = document.getElementById('fortune');
+        const fortuneButton = document.getElementById('fortuneButton');
+        
+        // Function to get a random fortune
+        function getRandomFortune() {
+            const randomIndex = Math.floor(Math.random() * fortunes.length);
+            return fortunes[randomIndex];
+        }
+        
+        // Function to display fortune with animation
+        function displayFortune() {
+            fortuneElement.style.opacity = '0';
+            
+            setTimeout(() => {
+                const newFortune = getRandomFortune();
+                fortuneElement.textContent = newFortune;
+                fortuneElement.style.opacity = '1';
+                fortuneElement.classList.add('fade-in');
+                
+                setTimeout(() => {
+                    fortuneElement.classList.remove('fade-in');
+                }, 1000);
+            }, 500);
+        }
+        
+        // Event listener for the button
+        fortuneButton.addEventListener('click', displayFortune);
+        
+        // Display a fortune on page load
+        window.addEventListener('load', () => {
+            setTimeout(displayFortune, 1000);
+        });
+    </script>
+</body>
+</html>
